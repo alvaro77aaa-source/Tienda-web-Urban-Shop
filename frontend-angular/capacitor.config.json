@@ -1,0 +1,9 @@
+{
+  "appId": "com.urbanshop.tienda",
+  "appName": "UrbanShop",
+  "webDir": "dist/frontend-angular/browser",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

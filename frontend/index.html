@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanShop | Calzado, Ropa y Accesorios</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">👟 UrbanShop</div>
+        <nav class="filtros">
+            <button class="btn-filtro activo" data-categoria="">Todo</button>
+            <button class="btn-filtro" data-categoria="CALZADO">Calzado</button>
+            <button class="btn-filtro" data-categoria="ROPA">Ropa</button>
+            <button class="btn-filtro" data-categoria="ACCESORIO">Accesorios</button>
+        </nav>
+        <button id="btn-carrito" class="btn-carrito">🛒 Carrito <span id="contador">0</span></button>
+    </header>
+
+    <main class="contenedor">
+        <h1 class="titulo">Nuestros Productos</h1>
+        <p class="subtitulo">Lo mejor en calzado, ropa y accesorios 🛍️</p>
+        <div id="grid" class="grid">
+            <p class="cargando">Cargando productos...</p>
+        </div>
+    </main>
+
+    <!-- Panel del carrito -->
+    <aside id="panel-carrito" class="panel-carrito oculto">
+        <div class="panel-header">
+            <h2>🛒 Tu Carrito</h2>
+            <button id="btn-cerrar" class="btn-cerrar">✖</button>
+        </div>
+        <div id="lista-carrito" class="lista-carrito"></div>
+        <div class="panel-footer">
+            <p class="total">Total: <span id="total">S/ 0.00</span></p>
+            <input type="text" id="nombre-cliente" placeholder="Tu nombre">
+            <input type="email" id="email-cliente" placeholder="Tu correo">
+            <button id="btn-comprar" class="btn-comprar">✅ Finalizar Compra</button>
+        </div>
+    </aside>
+
+    <div id="mensaje" class="mensaje oculto"></div>
+
+    <footer class="footer">
+        <p>UrbanShop © 2026 — Soluciones Web y Aplicaciones Distribuidas</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

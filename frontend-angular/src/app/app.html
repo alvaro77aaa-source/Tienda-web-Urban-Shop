@@ -1,0 +1,40 @@
+@if (!auth.logueado()) {
+  <app-login />
+} @else {
+<app-header
+  [categoriaActiva]="categoriaActiva()"
+  (categoriaChange)="categoriaActiva.set($event)"
+  (abrirCarrito)="panelAbierto.set(true)"
+/>
+
+<main class="contenedor">
+  <h1 class="titulo">Nuestros Productos</h1>
+  <p class="subtitulo">Lo mejor en calzado, ropa y accesorios 🛍️</p>
+
+  <div class="grid">
+    @switch (estado()) {
+      @case ('cargando') {
+        <p class="cargando">Cargando productos...</p>
+      }
+      @case ('error') {
+        <p class="cargando">⚠️ No se pudo conectar al backend. Verifica la IP en api.config.ts y que el backend esté corriendo en el puerto 8080</p>
+      }
+      @default {
+        @for (p of filtrados(); track p.id) {
+          <app-producto-card [producto]="p" (agregar)="agregar($event)" />
+        } @empty {
+          <p class="cargando">No hay productos en esta categoría 😢</p>
+        }
+      }
+    }
+  </div>
+</main>
+
+<app-carrito-panel [abierto]="panelAbierto()" (cerrar)="panelAbierto.set(false)" />
+}
+
+<div class="mensaje" [class.oculto]="!mensajes.visible()">{{ mensajes.texto() }}</div>
+
+<footer class="footer">
+  <p>UrbanShop © 2026 — Soluciones Web y Aplicaciones Distribuidas</p>
+</footer>
